@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Leaflet CSS for Map -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <h2>Dashboard</h2>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item active" data-page="overview">
+                    <a href="#overview">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Overview</span>
+                    </a>
+                </li>
+                <li class="nav-item" data-page="map">
+                    <a href="#map">
+                        <i class="fas fa-map-marked-alt"></i>
+                        <span>Harita</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Overview Page -->
+            <section id="overview" class="page active">
+                <div class="page-header">
+                    <h1>Overview</h1>
+                    <div class="current-time" id="currentTime"></div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon blue">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Toplam Kullanici</h3>
+                            <p class="stat-value" id="totalUsers">1,234</p>
+                            <span class="stat-change positive">+12.5%</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon green">
+                            <i class="fas fa-chart-bar"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Aktif Oturum</h3>
+                            <p class="stat-value" id="activeSessions">856</p>
+                            <span class="stat-change positive">+8.2%</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon orange">
+                            <i class="fas fa-server"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Sunucu Durumu</h3>
+                            <p class="stat-value">99.9%</p>
+                            <span class="stat-change positive">Aktif</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon purple">
+                            <i class="fas fa-database"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Veri Transferi</h3>
+                            <p class="stat-value">2.4 TB</p>
+                            <span class="stat-change negative">-3.1%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="charts-grid">
+                    <div class="chart-card">
+                        <h3>Haftalik Aktivite</h3>
+                        <div class="chart-container">
+                            <div class="bar-chart">
+                                <div class="bar" style="--height: 60%;" data-label="Pzt" data-value="60"></div>
+                                <div class="bar" style="--height: 80%;" data-label="Sal" data-value="80"></div>
+                                <div class="bar" style="--height: 45%;" data-label="Car" data-value="45"></div>
+                                <div class="bar" style="--height: 90%;" data-label="Per" data-value="90"></div>
+                                <div class="bar" style="--height: 70%;" data-label="Cum" data-value="70"></div>
+                                <div class="bar" style="--height: 50%;" data-label="Cmt" data-value="50"></div>
+                                <div class="bar" style="--height: 30%;" data-label="Paz" data-value="30"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="chart-card">
+                        <h3>Son Aktiviteler</h3>
+                        <div class="activity-list">
+                            <div class="activity-item">
+                                <div class="activity-icon blue">
+                                    <i class="fas fa-user-plus"></i>
+                                </div>
+                                <div class="activity-info">
+                                    <p>Yeni kullanici kaydoldu</p>
+                                    <span>5 dakika once</span>
+                                </div>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-icon green">
+                                    <i class="fas fa-check-circle"></i>
+                                </div>
+                                <div class="activity-info">
+                                    <p>Sistem guncellemesi tamamlandi</p>
+                                    <span>15 dakika once</span>
+                                </div>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-icon orange">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                </div>
+                                <div class="activity-info">
+                                    <p>Sunucu yuku artti</p>
+                                    <span>1 saat once</span>
+                                </div>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-icon purple">
+                                    <i class="fas fa-download"></i>
+                                </div>
+                                <div class="activity-info">
+                                    <p>Yedekleme tamamlandi</p>
+                                    <span>2 saat once</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Map Page -->
+            <section id="map" class="page">
+                <div class="page-header">
+                    <h1>Harita</h1>
+                    <div class="current-time" id="currentTime2"></div>
+                </div>
+                <div class="map-container">
+                    <div id="leafletMap"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
